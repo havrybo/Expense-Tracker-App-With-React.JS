@@ -6,7 +6,7 @@ const config: PlaywrightTestConfig = {
   retries: 0,
   reporter: [
     ['line'],
-    ['@reportportal/agent-js-playwright', {
+    ...(process.env.RP_API_KEY ? [['@reportportal/agent-js-playwright', {
       apiKey: process.env.RP_API_KEY,
       endpoint: process.env.RP_ENDPOINT,
       project: process.env.RP_PROJECT,
@@ -21,10 +21,10 @@ const config: PlaywrightTestConfig = {
         },
       ],
       description: 'Expense Tracker E2E Tests',
-    }],
+    }]] as [string, any][] : []),
   ],
   use: {
-    baseURL: process.env.BASE_URL || 'http://localhost:8080',
+    baseURL: process.env.BASE_URL || 'http://localhost:8081',
     headless: true,
     viewport: { width: 1280, height: 720 },
     ignoreHTTPSErrors: true,

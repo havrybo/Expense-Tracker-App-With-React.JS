@@ -13,8 +13,8 @@ test.describe('Expense Tracker App', () => {
     test('should add a transaction', async ({ page }) => {
         // Assuming the app has inputs for text, amount and an 'Add transaction' button
         // Adjust selectors based on actual app structure
-        const textInput = page.getByPlaceholder('Enter text...');
-        const amountInput = page.getByPlaceholder('Enter amount...');
+        const textInput = page.getByPlaceholder('Detail of Transaction');
+        const amountInput = page.getByPlaceholder('Dollar Value of Transaction');
         const addButton = page.getByText('Add transaction');
 
         await textInput.fill('Salary');
@@ -24,6 +24,6 @@ test.describe('Expense Tracker App', () => {
         // Verify it appears in the list
         const transactionList = page.locator('ul.list');
         await expect(transactionList).toContainText('Salary');
-        await expect(transactionList).toContainText('+1000');
+        await expect(transactionList).toContainText('+$1000');
     });
 });
