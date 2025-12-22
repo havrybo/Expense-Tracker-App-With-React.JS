@@ -1,0 +1,29 @@
+
+
+services:
+  expense-app:
+    build: .
+    container_name: expense-app
+    ports:
+      - "8081:80"
+    restart: always
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost/"]
+      interval: 5s
+      timeout: 3s
+      retries: 5
+
+  tests:
+    build: 
+      context: .
+      dockerfile: Dockerfile.tests
+    container_name: expense-tests
+    depends_on:
+      expense-app:
+        condition: service_healthy
+    environment:
+      - BASE_URL=http://expense-app:80
+      - RP_API_KEY=${RP_API_KEY:-}
+      - RP_ENDPOINT=${RP_ENDPOINT:-}
+      - RP_PROJECT=${RP_PROJECT:-}
+      - RP_LAUNCH=${RP_LAUNCH:-}
